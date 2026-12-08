@@ -1,4 +1,5 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
 from q1 import page_q1
 from q2 import page_q2
 from q3 import page_q3, save_q3
@@ -41,6 +42,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(page.encode('utf-8'))
         
-server = HTTPServer(("localhost", 8000), Handler)
-print("Open http://localhost:8000 in your browser")
+port = int(os.getenv("PORT", 8000))
+server = HTTPServer(("0.0.0.0", port), Handler)
+print("Running on port", port)
 server.serve_forever()
