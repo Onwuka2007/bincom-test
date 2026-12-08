@@ -1,0 +1,9 @@
+.env
+
+explore.py
+main.py
+python_class_question.html
+bincom_test.sql
+
+.venv/
+__pycache__/
