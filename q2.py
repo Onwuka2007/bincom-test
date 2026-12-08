@@ -1,15 +1,17 @@
 import pymysql
 import os
 from dotenv import load_dotenv
+import certifi
 
-load_dotenv()
+load_dotenv(override=True)
 
 conn = pymysql.connect(
-    host= os.getenv('DB_HOST'),
-    user= os.getenv('DB_USER2'),
-    password= os.getenv('DB_PASS'), 
-    database= os.getenv('database'),
-    port=int(os.getenv("DB_PORT", 3306))
+    host=os.getenv("DB_HOST"),
+    user=os.getenv("DB_USER2"),
+    password=os.getenv("DB_PASS"),
+    database=os.getenv("database"),
+    port=int(os.getenv("DB_PORT", 3306)),
+    ssl={"ca": certifi.where()}
 )
 
 cursor = conn.cursor()
